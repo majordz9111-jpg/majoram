@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAJOR GAMING</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  /* ===== الخطوط ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+    overflow: hidden;
+    color: #00ffcc;
+  }
+
+  /* ===== الحاوية الرئيسية ===== */
+  .container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    backdrop-filter: brightness(0.6);
+    transition: transform 0.05s;
+  }
+
+  h1 {
+    font-size: 4rem;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+    animation: glowText 2s ease-in-out infinite alternate;
+  }
+
+  p {
+    font-size: 1.5rem;
+    color: #fff200;
+    text-shadow: 0 0 5px #fff200, 0 0 15px #ff00ff;
+    margin-bottom: 20px;
+    animation: floatText 4s ease-in-out infinite alternate;
+  }
+
+  #datetime {
+    font-size: 1rem;
+    color: #00ffff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px #00ffff, 0 0 15px #ff00ff;
+  }
+
+  #views {
+    font-size: 1.2rem;
+    color: #ff6a00;
+    margin-bottom: 30px;
+    text-shadow: 0 0 5px #ff6a00, 0 0 15px #ff00ff;
+  }
+
+  /* ===== الروابط ===== */
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px;
+    padding: 15px 35px;
+    background: rgba(0,0,0,0.4);
+    border: 2px solid #00ffcc;
+    color: #00ffcc;
+    text-decoration: none;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #00ffcc, 0 0 20px #ff00ff;
+  }
+
+  .links a:hover {
+    background: #00ffcc;
+    color: #000;
+    transform: scale(1.15);
+    box-shadow: 0 0 30px #00ffcc, 0 0 60px #ff00ff;
+  }
+
+  /* ===== تأثير النصوص ===== */
+  @keyframes glowText {
+    0% {text-shadow: 0 0 10px #00ffcc, 0 0 20px #ff00ff;}
+    50% {text-shadow: 0 0 30px #00ffcc, 0 0 60px #ff00ff;}
+    100% {text-shadow: 0 0 10px #00ffcc, 0 0 20px #ff00ff;}
+  }
+
+  @keyframes floatText {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+    100% {transform: translateY(0);}
+  }
+
+  /* ===== أسماء تتساقط ===== */
+  .falling-name {
+    position: absolute;
+    top: -50px;
+    font-size: 25px;
+    font-weight: bold;
+    color: #00ffcc;
+    text-shadow: 0 0 5px #00ffcc, 0 0 10px #ff00ff;
+    pointer-events: none;
+    white-space: nowrap;
+    animation-name: fall;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(100vh);}
+  }
+
+  /* ===== نجوم السماء ===== */
+  .star {
+    position: absolute;
+    top: -2px;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: starFall linear infinite;
+    box-shadow: 0 0 2px #fff, 0 0 5px #fff;
+  }
+
+  @keyframes starFall {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(100vh);}
+  }
+
+  .twinkle {
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% {opacity: 0.3;}
+    50% {opacity: 1;}
+    100% {opacity: 0.3;}
+  }
+
+  /* ===== تأثير ليل/نهار ديناميكي ===== */
+  body.night {
+    background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+  }
+  body.day {
+    background: linear-gradient(160deg, #87ceeb, #f0e68c, #ffffff);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContainer">
+  <h1>MAJOR GAMING</h1>
+  <p>مطور ومصمم ✨</p>
+  <div id="datetime"></div>
+  <div id="views"><i class="fas fa-eye"></i> المشاهدات: 75,512</div>
+
+  <div class="links">
+    <a href="https://www.youtube.com/@bro-91/" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="https://www.tiktok.com/@major_am" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a>
+    <a href="https://discord.gg/WrK7ttvq5g/" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+  </div>
+</div>
+
+<script>
+  // ===== تحديث التاريخ والساعة =====
+  function updateDateTime() {
+    const now = new Date();
+    const date = now.toLocaleDateString("ar-DZ", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    const time = now.toLocaleTimeString("ar-DZ");
+    document.getElementById("datetime").innerHTML = `<div>${date}</div><div>${time}</div>`;
+  }
+  updateDateTime();
+  setInterval(updateDateTime, 1000);
+
+  // ===== أسماء تتساقط =====
+  const fallingNameCount = 25;
+  const colors = ["#00ffcc", "#ff00ff", "#fff200"];
+  for (let i = 0; i < fallingNameCount; i++) {
+    const span = document.createElement("span");
+    span.className = "falling-name";
+    span.textContent = "MAJOR GAMING";
+    span.style.left = Math.random() * window.innerWidth + "px";
+    span.style.fontSize = (20 + Math.random() * 25) + "px";
+    span.style.color = colors[Math.floor(Math.random() * colors.length)];
+    span.style.animationDuration = (5 + Math.random() * 7) + "s";
+    span.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(span);
+  }
+
+  // ===== حركة الماوس =====
+  const container = document.getElementById("mainContainer");
+  document.addEventListener("mousemove", (e) => {
+    const x = (window.innerWidth / 2 - e.clientX) / 50;
+    const y = (window.innerHeight / 2 - e.clientY) / 50;
+    container.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+  });
+
+  // ===== نجوم تتساقط =====
+  const starCount = 150;
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
+    star.className = "star twinkle";
+    star.style.left = Math.random() * window.innerWidth + "px";
+    const size = 1 + Math.random() * 3;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.opacity = Math.random();
+    star.style.animationDuration = (5 + Math.random() * 7) + "s";
+    star.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(star);
+  }
+
+  // ===== تغيير خلفية ليل/نهار =====
+  setInterval(() => {
+    const hour = new Date().getHours();
+    if(hour >= 6 && hour < 18){
+      document.body.classList.add('day');
+      document.body.classList.remove('night');
+    } else {
+      document.body.classList.add('night');
+      document.body.classList.remove('day');
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
